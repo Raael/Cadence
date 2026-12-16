@@ -1,0 +1,47 @@
+{
+  "clients": {
+    "acme": {
+      "token": "secret-acme-123",
+      "callbackUrl": "https://webhook.site/ton-id-test",
+      "callbackToken": "token-sortie-client",
+      "defaultRule": {
+        "discountPct": 10,
+        "maxDiscountPct": 20,
+        "minPriceRatio": 0.80,
+        "tenureBonusPct": 5,
+        "tenureBonusMonths": 3,
+        "newClientPenaltyPct": 5,
+        "sendCallback": true
+      },
+      "eventRules": {
+        "subscription.cancel_requested": {
+          "discountPct": 15,
+          "maxDiscountPct": 25,
+          "minPriceRatio": 0.75,
+          "tenureBonusPct": 5,
+          "tenureBonusMonths": 3,
+          "newClientPenaltyPct": 5,
+          "sendCallback": true
+        },
+        "invoice.payment_failed": {
+          "discountPct": 0,
+          "maxDiscountPct": 0,
+          "minPriceRatio": 1.0,
+          "tenureBonusPct": 0,
+          "tenureBonusMonths": 999,
+          "newClientPenaltyPct": 0,
+          "sendCallback": true
+        },
+        "discount.expiring": {
+          "discountPct": 12,
+          "maxDiscountPct": 15,
+          "minPriceRatio": 0.85,
+          "tenureBonusPct": 3,
+          "tenureBonusMonths": 2,
+          "newClientPenaltyPct": 5,
+          "sendCallback": true
+        }
+      }
+    }
+  }
+}
